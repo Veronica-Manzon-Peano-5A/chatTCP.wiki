@@ -38,3 +38,6 @@ Prima di iniziare a comunicare, scambiarsi messaggi, il server deve accettare la
 Dal momento in cui il client e il server si collegano ("Server in ascolto..."), viene creato un socketWork (`w= new socketWork(newS);`); ogni client ha il proprio thread.
 Come tutte le altri classi anche questa gestisce errori e li rende visibili all'utente.  
 * Quando nella classe precedente viene creato l'oggetto _w_, nella classe socketWork viene avviata l'esecuzione del metodo run(). La classe socketWork oltre ad implementare l'interfaccia **Runnable**(thread), implementa anche l'interfaccia **inviaMex** e **riceviMex** creati entrambi nell'ultima classe: gestioneMessaggio.     E' fondamentale per l'invio e la ricezione dei messaggi infatti permette di inoltrare ciò che riceve, stamparlo sul proprio terminale e comunicare al client cosa riceverà il destinatario. (Vedi immagini che seguono)
+![](https://github.com/Veronica-Manzon-Peano-5A/chatTCP/blob/master/Immagine1.PNG)
+![](https://github.com/Veronica-Manzon-Peano-5A/chatTCP/blob/master/Immagine2.PNG)
+![](https://github.com/Veronica-Manzon-Peano-5A/chatTCP/blob/master/Immagine3.PNG)
