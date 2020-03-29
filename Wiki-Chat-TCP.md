@@ -34,5 +34,6 @@ Infine si occupa anche di analizzare i messaggi che invia l'utente, con l'uso di
 ### SERVER
 Per realizzare il server le classi utilizzate sono state _ServerTCP_ (main), _socketWork_ e _gestioneMessaggio_.
 * La classe ServeTCP è quella che contiene il main quindi dove avvengono tutte le inizializzazioni. Viene inserita la porta (uguale a quella indicata nel client) e creato il socket s nel seguente modo: `ServerSocket s= new ServerSocket(port);`.
-Prima di iniziare a comunicare, scambiarsi messaggi, il server deve accettare la connessione; il protocollo TCP è orientato alla connessione!
-Dal momento in cui il client e il server si collegano ("Server in ascolto..."), viene creato un socketWork (`w= new socketWork(newS);`); ogni client ha il suo socketWork!  
+Prima di iniziare a comunicare, scambiarsi messaggi, il server deve accettare la connessione; ricordiamo infatti che il protocollo TCP è orientato alla connessione!
+Dal momento in cui il client e il server si collegano ("Server in ascolto..."), viene creato un socketWork (`w= new socketWork(newS);`); ogni client ha il proprio thread.
+Come tutte le altri classi anche questa gestisce errori e li rende visibili all'utente.  
