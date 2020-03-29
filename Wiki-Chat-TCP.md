@@ -8,4 +8,15 @@ Invece il client deve rimanere **sempre in ascolto** anche se non invia nulla pe
 ## **Differenza tra TCP e UDP**
 TCP e UDP sono due protocolli molto utilizzati per l'invio di dati e lavorano su IP.
 TCP sta per _Transmission Control Protocol_ mentre UDP sta per _User Datagram Protocol_. Il più affidabile e, comunemente, usato è il TCP che garantisce una completa sicurezza.
-**Il protoccolo TCP verifica sempre che il destinatario abbia ricevuto il "pacchetto"** mentre l'UDP, al contrario, non controlla pienamente gli errori ma è rispettivamente più veloce nella comunicazione.
+**Il protocollo TCP verifica sempre che il destinatario abbia ricevuto i "dati"** mentre l'UDP, al contrario, non controlla pienamente gli errori ma è rispettivamente più veloce nella comunicazione.
+Inoltre **TCP è un protocollo orientato alla connessione**, ovvero prima di poter trasmettere dati deve stabilire la comunicazione tra mittente e destinatario che rimane attiva anche in assenza di scambio di dati e viene esplicitamente chiusa quando non più necessaria (metodo implementato su JAVA). Al contrario UDP si occupa solo di inviare datagrammi (DatagramPacket); è senza connessione.
+
+## **CLASSI create per il progetto**
+Nel client:
+* ClientTCP
+* Listener
+
+Nel server:
+* ServerTCP
+* gestioneMessaggio
+* socketWork
