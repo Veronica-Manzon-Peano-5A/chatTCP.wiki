@@ -29,4 +29,3 @@ Il linguaggio JAVA mette a disposizione la **classe Socket** e la **classe InetA
 Tutti gli errori (**metodo: printStackTrace**) vengono gestiti!
 * La classe _Listener_ è utilizzata come **thread** ed infatti **implementa anche la classe Runnable**. Al suo interno quindi, è presente il metodo **run()** che inizializza un flusso di lettura per i client. Questo serve a tutti client per ricevere i messaggi di testo che il server inoltra durante la chat. !ATTENZIONE! Il server non ha la possibilità di scrivere da tastiera ma inoltra a tutti gli utenti (clients) ciò che riceve da ogni singolo utente. 
 Infine si occupa anche di analizzare i messaggi che invia l'utente, con l'uso di un if (condizione), se il messaggio consiste in "_Ciao_", la connessione tra client e server viene chiusa (**client.close()**).
-![](E:\TPS I\chatTCP)
