@@ -27,6 +27,12 @@ Come scritto precedentemente, per realizzare il client si sono usate due classi:
 Il linguaggio JAVA mette a disposizione la **classe Socket** e la **classe InetAddress**. 
 **Da questa classe sarà possibile scrivere da tastiera un messaggio e inviarlo al server.** Per permettere ciò, con il protocollo TCP si devono creare due flussi: _PrintWriter_ e _BufferedReader_. Il primo servirà per l'invio dei messaggi da mittente a destinatario (client --> server) mentre il secondo servirà per leggere da tastiera ciò che l'utente inserisce.
 Tutti gli errori (**metodo: printStackTrace**) vengono gestiti!
-* La classe _Listener_ è utilizzata come **thread** ed infatti **implementa anche la classe Runnable**. Al suo interno quindi, è presente il metodo **run()** che inizializza un flusso di lettura per i client. Questo serve a tutti client per ricevere i messaggi di testo che il server inoltra durante la chat. !ATTENZIONE! Il server non ha la possibilità di scrivere da tastiera ma inoltra a tutti gli utenti (clients) ciò che riceve da ogni singolo utente. 
+* La classe _Listener_ è utilizzata come **thread** ed infatti **implementa anche la classe Runnable**. Al suo interno quindi, è presente il metodo **run()** che, per prima cosa, inizializza un flusso di lettura per i client. Questo serve a tutti client per ricevere i messaggi di testo che il server inoltra durante la chat. !ATTENZIONE! Il server non ha la possibilità di scrivere da tastiera ma, solo la funzione di inoltrare a tutti gli utenti (clients) ciò che riceve da ogni singolo. 
 Infine si occupa anche di analizzare i messaggi che invia l'utente, con l'uso di un if (condizione), se il messaggio consiste in "_Ciao_", la connessione tra client e server viene chiusa (**client.close()**).
 ![Immagine: ](https://github.com/Veronica-Manzon-Peano-5A/chatTCP/blob/master/Immagine.png)
+
+### SERVER
+Per realizzare il server le classi utilizzate sono state _ServerTCP_ (main), _socketWork_ e _gestioneMessaggio_.
+* La classe ServeTCP è quella che contiene il main quindi dove avvengono tutte le inizializzazioni. Viene inserita la porta (uguale a quella indicata nel client) e creato il socket s nel seguente modo: `ServerSocket s= new ServerSocket(port);`.
+Prima di iniziare a comunicare, scambiarsi messaggi, il server deve accettare la connessione; il protocollo TCP è orientato alla connessione!
+Dal momento in cui il client e il server si collegano ("Server in ascolto..."), viene creato un socketWork (`w= new socketWork(newS);`); ogni client ha il suo socketWork!  
