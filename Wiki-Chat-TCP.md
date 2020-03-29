@@ -41,3 +41,6 @@ Come tutte le altri classi anche questa gestisce errori e li rende visibili all'
 ![](https://github.com/Veronica-Manzon-Peano-5A/chatTCP/blob/master/Immagine1.PNG)
 ![](https://github.com/Veronica-Manzon-Peano-5A/chatTCP/blob/master/Immagine2.PNG)
 ![](https://github.com/Veronica-Manzon-Peano-5A/chatTCP/blob/master/Immagine3.PNG)
+
+* Infine è presente, sempre nel progetto ServerTCP, la classe _gestioneMessaggio_. **Possiamo dire che aiuta la classe socketWork nella gestione dei messaggi e dei client.** All'interno abbiamo creato un **ArrayList** che contiene tutti i client collegati in quel momento e le loro relative informazioni (es. la porta del client). Correlato a ciò sono presenti due metodi (_addClient() e removeClient()_) che vengono utilizzati dal socketWork; già dal nome possiamo definire la loro funzione.
+In seguito sono presenti le due interfacce create e, in seguito, implementate nella classe socketWork: _inviaMex_ e _riceviMex_. Infine troviamo un metodo che viene usato dopo l'implementazione delle interfacce è permette l'invio di ogni messaggio a tutti i client presenti nella lista **workers**. Questo metodo è **synchronized** perché cerca di evitare conflitti; il server quando riceve più messaggi da più utenti, ne preleva uno per volta e lo inoltra. Garantisce una maggior sicurezza.
