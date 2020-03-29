@@ -23,5 +23,8 @@ Nel server:
 
 ### CLIENT
 Come scritto precedentemente, per realizzare il client si sono usate due classi: _ClientTCP_ (main) e _Listener_.
-* Nella classe _ClientTCP_ viene inizializzato l'indirizzo per collegarsi al server (in questo caso 127.0.0.1) e il numero della porta, sempre del server. Per quanto riguarda **l'indirizzo**, prima viene scritto come stringa e poi convertito in un InetAddress. Utilizzando l'indirizzo e la porta, il client crea un _clientSocket_; il linguaggio JAVA mette a disposizione la **classe Socket** e la **classe InetAddress**. **Da questa classe sarà possibile scrivere da tastiera un messaggio e inviarlo al server.** Per permettere ciò, con il protocollo TCP si devono creare due flussi: _PrintWriter_ e _BufferedReader_. Il primo servirà per l'invio dei messaggi da mittente a destinatario (client --> server) mentre il secondo servirà per leggere da tastiera ciò che l'utente inserisce.
+* Nella classe _ClientTCP_ viene inizializzato l'indirizzo per collegarsi al server (in questo caso 127.0.0.1) e il numero della porta, sempre del server. Per quanto riguarda **l'indirizzo**, prima viene scritto come stringa e poi convertito in un InetAddress. Utilizzando l'indirizzo e la porta, il client crea un _clientSocket_ che stabilisce la connessione con il server.
+Il linguaggio JAVA mette a disposizione la **classe Socket** e la **classe InetAddress**. 
+
+**Da questa classe sarà possibile scrivere da tastiera un messaggio e inviarlo al server.** Per permettere ciò, con il protocollo TCP si devono creare due flussi: _PrintWriter_ e _BufferedReader_. Il primo servirà per l'invio dei messaggi da mittente a destinatario (client --> server) mentre il secondo servirà per leggere da tastiera ciò che l'utente inserisce.
 Tutti gli errori (**metodo: printStackTrace**) vengono gestiti!
